@@ -1,6 +1,6 @@
 # Chronology
 
-The records in `records/` document decisions and results at the time they were made. They are kept unchanged in substance, describe the repository layout of their date, and are given in English translation where they were written in Italian, each translation naming the commit at which the original text is preserved.
+The records in `records/` document decisions and results at the time they were made. They are kept unchanged in substance, describe the repository layout of their date, and are given in English translation where they were written in Italian, each translation naming the commit at which the original text is preserved. The plan of 24 December 2026 is kept in both languages, because the manifest of its run records the hash of the Italian text.
 
 | Date | Event | Records |
 |---|---|---|
@@ -19,3 +19,7 @@ The records in `records/` document decisions and results at the time they were m
 | 5 October 2026 | Correction of the FOMC calendar after a cross-check against USMPD and the dates of Bauer and Swanson, and rerun of the three FOMC stages | `FOMC_CALENDAR_CORRECTION_20261005.md` |
 | 9 November 2026 | One-minute outcomes on the FOMC sample, after the pre-registered replication | |
 | 9 November 2026 | Placebo comparison of announcement days with control days at the same clock, in the three samples | |
+| 10–11 November 2026 | Simulations on the comparison between announcement and control days, check of the price resolution on the Bund and draft of the plan on later activity | |
+| 27 November 2026 | First estimate over separate intervals on the FOMC sample | |
+| 24 December 2026 | Calendar of the FOMC minutes and of the Beige Book, plan on later activity fixed before its estimates, and analysis of the three samples | `LATER_ACTIVITY_PLAN_20261224.md`, `Piano_analisi_attivita_successiva_20261224.md` |
+| 25 December 2026 | Repetition of the analysis of later activity from this repository, and update of the repository to the version of December 2026 of the paper | |

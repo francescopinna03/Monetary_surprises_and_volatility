@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite the paper below."
-title: "Replication package for The Amplitude of Monetary Surprises and the Intraday Volatility of Government Bond Futures"
+title: "Replication package for Bond Market Activity after Monetary Policy Announcements"
 authors:
   - family-names: Pinna
     given-names: Francesco
@@ -10,7 +10,7 @@ repository-code: "https://github.com/francescopinna03/Monetary_surprises_and_vol
 type: software
 preferred-citation:
   type: report
-  title: "The Amplitude of Monetary Surprises and the Intraday Volatility of Government Bond Futures"
+  title: "Bond Market Activity after Monetary Policy Announcements"
   authors:
     - family-names: Pinna
       given-names: Francesco
@@ -18,5 +18,5 @@ preferred-citation:
   institution:
     name: "LUISS Guido Carli"
   year: 2026
-  month: 10
+  month: 12
   url: "https://github.com/francescopinna03/Monetary_surprises_and_volatility"

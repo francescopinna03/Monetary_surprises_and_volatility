@@ -52,7 +52,7 @@ Before running anything, it checks that every required input is present and list
 
 ## Stages
 
-The stages run in the order below. Each runner writes into a new timestamped directory, records the commit, the state of the working tree and the hashes of the code and of the inputs, and packages its outputs into a ZIP archive. The steps that originally required a human decision, namely the review of the ECB calendar, the bar-label promotion, the five design decisions and the signature of the FOMC protocol, enter the replication through the certified files in `Raw/Certification`.
+The stages run in the order below. Each runner writes into a new timestamped directory, records the commit, the state of the working tree and the hashes of the code and of the certified inputs, and packages its outputs into a ZIP archive. The steps that originally required a human decision, namely the review of the ECB calendar, the bar-label promotion, the five design decisions and the signature of the FOMC protocol, enter the replication through the certified files in `Raw/Certification`.
 
 | Stage | Command | Output used by the paper |
 |---|---|---|
@@ -60,21 +60,28 @@ The stages run in the order below. Each runner writes into a new timestamped dir
 | 2. Build of the 2013–2025 sample | `bash scripts/Run_final_analysis.sh freeze --data-root DATA_ROOT --build BUILD` | Frozen generation build |
 | 3. Preparation, inventory and quality audit of 2000–2012 | `scripts/Run_confirmation_prepare.sh`, `scripts/Run_confirmation_inventory.sh`, `scripts/Run_confirmation_quality.sh` | Quality directory |
 | 4. Protected build and calibration | `scripts/Run_confirmation_calibration.sh` | Calibration |
-| 5. Freeze and estimation of 2000–2012 | `scripts/Run_confirmation_final.sh` with the review token | Frozen tests, Table 13 |
-| 6. Mean branch and functional form | `scripts/Run_confirmation_exploratory.sh`, `scripts/Run_functional_form_checks.py` | Ridge and history tables |
-| 7. Cross-period comparison | `scripts/Prepare_cross_epoch_inputs.py`, `scripts/Run_cross_epoch_checks.py` | Tables 2, 3 and 20 |
-| 8. Jump-robust measures | `scripts/Run_confirmation_jump.sh` | Five-minute robustness |
-| 9. One-minute outcomes | `scripts/Run_confirmation_minute.sh` | Tables 4 and 18 |
-| 10. Radial exponent and sector information | `scripts/Run_design_information.sh` | Tables 5, 6, 11 and 19, Figure 2 |
+| 5. Freeze and estimation of 2000–2012 | `scripts/Run_confirmation_final.sh` with the review token | Frozen tests, Table 8 |
+| 6. Mean branch and functional form | `scripts/Run_confirmation_exploratory.sh`, `scripts/Run_functional_form_checks.py` | Version of October 2026 |
+| 7. Cross-period comparison | `scripts/Prepare_cross_epoch_inputs.py`, `scripts/Run_cross_epoch_checks.py` | Version of October 2026 |
+| 8. Jump-robust measures | `scripts/Run_confirmation_jump.sh` | Version of October 2026 |
+| 9. One-minute outcomes | `scripts/Run_confirmation_minute.sh` | Table 13, ECB samples |
+| 10. Radial exponent and sector information | `scripts/Run_design_information.sh` | Version of October 2026 |
 | 11. FOMC calendar | `scripts/Run_fomc_calendar.sh` | Verified FOMC calendar |
-| 12. FOMC replication | `scripts/Run_fed_replication.sh` | Tables 8 and 9 |
-| 13. FOMC post-replication decomposition | `scripts/Run_fed_post_replication.sh` | Table 10 |
-| 14. One-minute FOMC outcomes | `scripts/Run_fed_minute.sh` | One-minute robustness table of the FOMC sample |
-| 15. Measurement-error check | `scripts/Run_measurement_check.sh` | Tables 6 and 7, Figure 3 |
-| 16. Placebo against control days | `scripts/Run_placebo.sh` | Comparison of announcement days with control days |
-| 17. Tables and figures | `python3 scripts/Make_paper_tables.py --output tables` | All tables and figures |
+| 12. FOMC replication | `scripts/Run_fed_replication.sh` | Table 6, Panel A |
+| 13. FOMC post-replication decomposition | `scripts/Run_fed_post_replication.sh` | Version of October 2026 |
+| 14. One-minute FOMC outcomes | `scripts/Run_fed_minute.sh` | Table 13, FOMC sample |
+| 15. Measurement-error check | `scripts/Run_measurement_check.sh` | Version of October 2026 |
+| 16. Placebo against control days | `scripts/Run_placebo.sh` | Table 6, Panel B |
+| 17. Activity after the initial revision | `scripts/Run_later_activity.sh` | Tables 1 to 5, 9 to 12 and 14, Figures 1 and 2 |
+| 18. Tables and figures | `python3 scripts/Make_paper_tables.py --output tables` | All tables and figures |
 
-Stages 6 to 16 take the facility directory as their first argument and, where relevant, the frozen 2000–2012 build or an earlier run, which they otherwise locate as the most recent one in `Output`. The runners of stages 3, 4, 9, 10, 15 and 16 also require two environment variables, `GENERATION_BUILD`, the build produced by stage 2, and `BRIDGE_DIR`, the `bridge` directory produced by stage 3, and they stop if either is missing. After the last stage, `python3 scripts/Compare_with_archive.py --data-root DATA_ROOT --cross-epoch CROSS_EPOCH_OUTPUT` compares every table produced by the replication with the archived one and reports the largest absolute difference. Stage 16 reads the archived outputs in `reference_outputs`. The central figure additionally requires the FOMC event panel, which is passed with `--event-panels` because event-level data are not distributed.
+Stages 6 to 17 take the facility directory as their first argument and, where relevant, the frozen 2000–2012 build or an earlier run, which they otherwise locate as the most recent one in `Output`. The runners of stages 3, 4, 9, 10, 15 and 16 also require two environment variables, `GENERATION_BUILD`, the build produced by stage 2, and `BRIDGE_DIR`, the `bridge` directory produced by stage 3, and they stop if either is missing. The runner of stage 17 takes the frozen 2000–2012 build as its second argument and requires `GENERATION_BUILD` alone. After the last stage, `python3 scripts/Compare_with_archive.py --data-root DATA_ROOT --cross-epoch CROSS_EPOCH_OUTPUT` compares every table produced by the replication with the archived one and reports the largest absolute difference. Stage 18 reads the archived outputs in `reference_outputs`. The second figure additionally requires the event panel written by stage 17, which is passed with `--panel` because event-level data are not distributed. The stages marked as belonging to the version of October 2026 are not used by the current paper, and their tables are rebuilt from the tag `v2-preprint`.
+
+## Activity after the initial revision
+
+Stage 17 builds one panel for the three samples from the one-minute bars of the ten-year contract and the five-minute bars of the other contracts, and it checks the returns of the common window against those of the frozen builds. The days of the FOMC minutes and of the Beige Book are read from `Raw/Certification/fomc_minutes_beige_calendar.csv`, where each date records the page of the Board from which it was taken. The analysis follows the plan `docs/records/Piano_analisi_attivita_successiva_20261224.md`, whose hash enters the manifest and whose English translation is `docs/records/LATER_ACTIVITY_PLAN_20261224.md`.
+
+The stage writes the aggregate outputs into `results` and `subsets`, and the event panel into a separate directory, `later_activity_private_*`, which stays out of the ZIP archive. It takes about five minutes on two cores, and `SMOKE=1` runs a short version that is marked as unfit for inference.
 
 ## Stages of the FOMC replication
 
