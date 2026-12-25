@@ -1,0 +1,5 @@
+sample,n_announcements,largest_false_positive_rate,smallest_power,smallest_detectable_response,passed
+H_2000_2012,175,0.136,0.976,0.08447177119769855,False
+G_2013_2025,112,0.053,0.999,0.1293469354568555,True
+G_before_20220721,84,0.066,0.988,0.1293469354568555,True
+FED_2008_2026,132,0.047,1.0,0.1293469354568555,True

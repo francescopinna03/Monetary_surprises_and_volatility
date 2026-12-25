@@ -1,0 +1,9 @@
+sample,coordinates,verdict
+H_2000_2012,u,ordinary_persistence
+G_2013_2025,u_z,amplitude
+G_before_20220721,u_z,amplitude
+G_since_20220721,u_z,ordinary_persistence
+FED_2008_2026,u_z,intermediate
+H_2000_2012_no_missing_minute,u,ordinary_persistence
+G_2013_2025_no_missing_minute,u_z,amplitude
+FED_2008_2026_no_missing_minute,u_z,intermediate
